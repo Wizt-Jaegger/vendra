@@ -1,6 +1,6 @@
 {
   "name": "vendra-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Aplicación de escritorio Electron para Vendra POS (Modos Independiente, Servidor y Cliente LAN).",
   "type": "module",
   "main": "src/main.js",

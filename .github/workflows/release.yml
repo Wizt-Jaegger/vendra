@@ -205,7 +205,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
-          VERSION="${RELEASE_TAG#v}"
+          VERSION="$(node -p "require('./Desktop/package.json').version")"
           cat > release-notes.md <<EOF
           ## Español
 

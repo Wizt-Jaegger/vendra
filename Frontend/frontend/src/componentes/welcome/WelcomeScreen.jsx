@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import {
-  Coffee,
   HardDrive,
   LogIn,
   Moon,
@@ -23,8 +22,8 @@ import "./welcome.css";
 const FEATURE_ICONS = [ShoppingBag, Truck, Palette];
 
 /**
- * Pantalla inicial limpia y minimalista que presenta la suite de escritorio,
- * ofrece acceso directo al inicio de sesión y un botón reservado para donaciones.
+ * Pantalla inicial limpia y minimalista que presenta la suite de escritorio
+ * y ofrece acceso directo al inicio de sesión o configuración inicial.
  *
  * @returns {JSX.Element}
  */
@@ -33,7 +32,6 @@ const WelcomeScreen = () => {
   const { branding, isDark, toggleThemeMode, getAssetUrl } = useBranding();
   const { isElectron, mode, connectedServerUrl } = useDesktop();
   const [needsInitialSetup, setNeedsInitialSetup] = useState(false);
-  const [donateNotice, setDonateNotice] = useState(false);
 
   const w = dict.welcome;
   const h = dict.layout.header;
@@ -57,15 +55,6 @@ const WelcomeScreen = () => {
       active = false;
     };
   }, [isElectron, connectedServerUrl]);
-
-  const handleDonateClick = () => {
-    if (APP_IDENTITY.donationUrl) {
-      window.open(APP_IDENTITY.donationUrl, "_blank", "noopener,noreferrer");
-      return;
-    }
-    setDonateNotice(true);
-    setTimeout(() => setDonateNotice(false), 3000);
-  };
 
   return (
     <div className="welcome-page">
@@ -124,19 +113,7 @@ const WelcomeScreen = () => {
               {needsInitialSetup ? <UserPlus size={18} /> : <LogIn size={18} />}
               <span>{needsInitialSetup ? w.setupButton : w.enterButton}</span>
             </Link>
-
-            <button
-              type="button"
-              className="welcome-coffee-btn"
-              onClick={handleDonateClick}
-              title={w.donateComingSoon}
-            >
-              <Coffee size={18} />
-              <span>{w.donateButton}</span>
-            </button>
           </div>
-
-          {donateNotice && <p className="welcome-donate-notice">{w.donateComingSoon}</p>}
         </section>
 
         <section className="welcome-features" aria-label={w.featuresTitle}>

@@ -4,7 +4,6 @@
  */
 export const APP_IDENTITY = {
   suiteName: "Vendra",
-  version: "1.0.0",
-  donationUrl: "",
+  version: "1.0.1",
   userUpdatedEvent: "vendra:user-updated",
 };

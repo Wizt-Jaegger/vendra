@@ -9,8 +9,6 @@ export const welcome = {
       "Un sistema local, gratuito y personalizable pensado para pequeñas tiendas y comercios. Administra ventas, inventario, paquetes, proveedores, reportes y respaldos sin depender de la nube.",
     enterButton: "Iniciar sesión",
     setupButton: "Configuración inicial",
-    donateButton: "Buy me a coffee",
-    donateComingSoon: "Enlace de apoyo disponible próximamente.",
     featuresTitle: "Qué incluye esta suite",
     features: [
       {
@@ -35,8 +33,6 @@ export const welcome = {
       "A free, local-first, white-label desktop system designed for small businesses. Manage sales, inventory, bundles, suppliers, analytics, and local backups with zero cloud lock-in.",
     enterButton: "Sign in",
     setupButton: "Initial setup",
-    donateButton: "Buy me a coffee",
-    donateComingSoon: "Support link coming soon.",
     featuresTitle: "What is included",
     features: [
       {
