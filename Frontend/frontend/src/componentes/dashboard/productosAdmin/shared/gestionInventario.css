@@ -1,0 +1,223 @@
+/* =========================================================
+   gestionInventario.css
+   Dark Glassmorphism / Purple Branding for Gestión de Inventario
+   ========================================================= */
+
+.gi-section-card {
+    background: var(--bg-surface);
+
+
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-ui, 22px);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    color: var(--text-primary);
+}
+
+.gi-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.gi-section-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.gi-section-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-ui, 22px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-soft);
+    border: 0.5px solid var(--accent-border);
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.gi-section-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.gi-section-sub {
+    margin: 2px 0 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.gi-excel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.gi-mode-toggle {
+    display: inline-flex;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-ui, 22px);
+    padding: 4px;
+    gap: 4px;
+}
+
+.gi-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-ui, 22px);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.gi-mode-btn.active {
+    background: var(--accent) 100%);
+    color: #fff;
+    box-shadow: 0 4px 14px var(--accent-border);
+}
+
+.gi-scanner-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.gi-barcode-input-wrap {
+    position: relative;
+    flex: 1 1 280px;
+    display: flex;
+    align-items: center;
+}
+
+.gi-barcode-prefix {
+    position: absolute;
+    left: 16px;
+    color: var(--accent);
+    pointer-events: none;
+}
+
+.gi-barcode-input {
+    width: 100%;
+    padding: 14px 18px 14px 44px;
+    border-radius: var(--radius-ui, 22px);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.gi-barcode-input:focus {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.gi-barcode-input::placeholder {
+    color: var(--text-muted);
+}
+
+.gi-scanner-hint {
+    margin: 10px 0 0 4px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.gi-feedback {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: var(--radius-ui, 22px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 14px;
+    animation: fadeIn 0.2s ease;
+}
+
+.gi-feedback.success {
+    background: rgba(114, 224, 154, 0.14);
+    border: 0.5px solid rgba(114, 224, 154, 0.35);
+    color: #72e09a;
+}
+
+.gi-feedback.error {
+    background: rgba(252, 165, 165, 0.14);
+    border: 0.5px solid rgba(252, 165, 165, 0.35);
+    color: #fca5a5;
+}
+
+.gi-feedback-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gi-feedback-detail {
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.gi-session-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+.gi-session-title {
+    margin: 0;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+.gi-count-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--radius-ui, 22px);
+    background: rgba(114, 224, 154, 0.16);
+    border: 0.5px solid rgba(114, 224, 154, 0.35);
+    color: #72e09a;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.gi-import-warnings {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: var(--radius-ui, 22px);
+    background: rgba(252, 211, 77, 0.12);
+    border: 0.5px solid rgba(252, 211, 77, 0.3);
+    color: #fcd34d;
+    font-size: 13px;
+}
+
+.gi-import-warnings ul {
+    margin: 6px 0 0 18px;
+    padding: 0;
+}

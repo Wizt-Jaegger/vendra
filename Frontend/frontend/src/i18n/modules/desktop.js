@@ -1,0 +1,41 @@
+/**
+ * Diccionario de textos para la integración de escritorio Electron, descubrimiento LAN y desconexión.
+ */
+export const desktop = {
+  es: {
+    discoveryTitle: "Conectar a un servidor local",
+    discoverySubtitle: "Selecciona el servidor de tu tienda en la red local para cargar su configuración e iniciar sesión.",
+    scanningHint: "Buscando servidores activos en la red local...",
+    scanBtn: "Buscar de nuevo",
+    noServersTitle: "No se encontraron servidores en la red local",
+    noServersDesc: "Verifica que la PC principal esté ejecutando el modo Servidor en la misma red Wi-Fi o Ethernet, o ingresa la dirección manualmente.",
+    connectBtn: "Conectar",
+    connectingBtn: "Conectando...",
+    manualTitle: "Conexión manual (IP y puerto)",
+    manualPlaceholder: "http://192.168.1.50:8000",
+    manualConnectBtn: "Conectar por dirección",
+    disconnectedBanner: "Se perdió la conexión con el servidor. La sesión y los datos locales fueron cerrados por seguridad.",
+    connectError: "No se pudo conectar con el servidor seleccionado.",
+    switchServerBtn: "Cambiar servidor",
+    changeModeBtn: "Cambiar modo",
+    serverModeBadge: "Servidor LAN",
+  },
+  en: {
+    discoveryTitle: "Connect to a local server",
+    discoverySubtitle: "Choose your store server on the local network to load its branding and sign in.",
+    scanningHint: "Scanning for active servers on the local network...",
+    scanBtn: "Scan again",
+    noServersTitle: "No servers found on the local network",
+    noServersDesc: "Make sure the main PC is running Server mode on the same Wi-Fi or Ethernet network, or enter the address manually.",
+    connectBtn: "Connect",
+    connectingBtn: "Connecting...",
+    manualTitle: "Manual connection (IP & port)",
+    manualPlaceholder: "http://192.168.1.50:8000",
+    manualConnectBtn: "Connect by address",
+    disconnectedBanner: "Connection to the server was lost. Your session and store branding were cleared for security.",
+    connectError: "Could not connect to the selected server.",
+    switchServerBtn: "Switch server",
+    changeModeBtn: "Change mode",
+    serverModeBadge: "LAN Server",
+  },
+};

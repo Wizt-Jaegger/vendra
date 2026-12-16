@@ -1,0 +1,350 @@
+/* ============================================
+   GESTIÓN DE VENTAS — Hoja de estilos unificada
+   Color de marca: var(--accent) (lila)
+   ============================================ */
+
+/* --- DISEÑO PRINCIPAL DEL PANEL --- */
+.dashboard-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-top: 60px;
+}
+
+.userCrud-wrapper {
+  margin-left: 280px;
+  max-width: 1200px;
+  width: 100%;
+  padding: 20px;
+}
+
+/* --- RESUMEN DE VENTAS --- */
+.inventory-summary-container {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 24px;
+    background: var(--bg-surface);
+
+
+    padding: 20px 24px;
+    border-radius: var(--radius-ui, 22px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent);
+}
+
+.inventory-summary-divider {
+    border-left: 1px solid var(--border-subtle);
+    padding-left: 30px;
+}
+
+.inventory-summary-title {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 400;
+}
+
+.inventory-summary-value {
+    margin: 5px 0 0 0;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.inventory-summary-value.brand-color {
+    color: var(--accent);
+}
+.inventory-summary-value.dark-color  { color: #939393; }
+
+.inventory-summary-unit {
+  font-size: 16px;
+  font-weight: normal;
+  color: #6c757d;
+}
+
+/* --- BARRA DE FILTROS --- */
+.gv-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  align-items: center;
+}
+
+.gv-filter-input {
+  padding: 9px 16px;
+  border-radius: 22px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 0.85rem;
+  min-width: 180px;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.6);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.gv-filter-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Contenedor de datalist */
+.gv-filter-datalist-wrapper {
+  flex: 1;
+  min-width: 180px;
+}
+
+.gv-filter-datalist-wrapper .gv-filter-input {
+  width: 100%;
+}
+
+/* Contenedor de select con ícono */
+.gv-filter-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 180px;
+}
+
+.gv-filter-select-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.gv-filter-select {
+  width: 100%;
+  padding: 9px 16px 9px 34px;
+  border-radius: 22px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 0.85rem;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.gv-filter-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* --- CUADRÍCULA DE TARJETAS --- */
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.user-card {
+    background: var(--bg-surface);
+
+
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-ui, 22px);
+    padding: 20px;
+    text-align: center;
+    color: var(--text-primary);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.user-card:hover {
+    transform: translateY(-4px);
+    background: var(--bg-elevated);
+    box-shadow: 0 8px 32px var(--accent-soft),
+                0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* --- INSIGNIAS --- */
+.stock-badges {
+  min-height: 25px;
+}
+
+.badge-agotado,
+.badge-alerta,
+.badge-ok {
+  padding: 4px 12px;
+  border-radius: var(--radius-ui, 22px);
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.badge-agotado { background-color: #e74c3c; }
+.badge-alerta  { background-color: #f39c12; }
+.badge-ok      { background-color: #e0e0e0; color: #333; font-weight: normal; }
+
+/* Insignia de tipo de pago */
+.gv-tipo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-ui, 22px);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --- TIPOGRAFÍA Y DETALLES DE TARJETA --- */
+.user-role {
+  margin-bottom: 20px;
+  display: inline-block;
+  padding: 4px 12px;
+  margin-top: 5px;
+  border-radius: var(--radius-ui, 22px);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.card-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* --- BOTONES DE ACCIÓN --- */
+.edit-btn,
+.cancel-btn,
+.delete-btn {
+  background: transparent;
+  font-size: 13px;
+  min-width: 70px;
+  padding: 5px 12px;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn          { color: #6c757d;           border: 2px solid #6c757d; }
+.cancel-btn:hover    { background: #6c757d;       color: var(--text-primary); }
+
+.edit-btn            { color: var(--accent);  border: 2px solid var(--accent); }
+.edit-btn:hover      { background: var(--accent); color: #fff; }
+
+.delete-btn          { color: #f44336;            border: 2px solid #f44336; }
+.delete-btn:hover    { background: #f44336;        color: var(--text-primary); }
+
+/* --- MODAL --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1200;
+}
+
+.modal-content {
+    background: rgba(233, 180, 238, 0.161);
+
+
+    border: 1px solid var(--border-subtle);
+    padding: 30px;
+    border-radius: var(--radius-ui, 22px);
+    width: 100%;
+    max-width: 500px;
+    color: var(--text-primary) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease;
+}
+
+.mini-caja-lista {
+  background: #fdfdfd;
+  border: 1px solid #eee;
+  border-radius: var(--radius-ui, 22px);
+  padding: 15px;
+}
+
+.lista-productos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.item-producto {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed #ddd;
+}
+
+.item-producto:last-child {
+  border-bottom: none;
+}
+
+.mini-caja-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px solid #eee;
+}
+
+.gap-2 { gap: 0.5rem; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 768px) {
+  .userCrud-wrapper {
+    margin-left: 0;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .inventory-summary-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .inventory-summary-divider {
+    border-left: none;
+    border-top: 2px solid #f0f0f0;
+    padding-left: 0;
+    padding-top: 15px;
+  }
+  .gv-filters-bar {
+    flex-direction: column;
+  }
+  .gv-filter-input,
+  .gv-filter-datalist-wrapper,
+  .gv-filter-select-wrapper {
+    min-width: 100%;
+    flex: unset;
+    width: 100%;
+  }
+}
+
+.gv-chart-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}

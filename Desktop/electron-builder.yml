@@ -1,0 +1,62 @@
+appId: org.vendra.pos
+productName: Vendra POS
+copyright: Copyright © 2026 Vendra Contributors
+
+directories:
+  output: dist-packages
+  buildResources: build
+
+files:
+  - package.json
+  - src/**/*
+
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+  - from: ../Frontend/frontend/dist
+    to: frontend-dist
+  - from: ../Backend/server
+    to: backend
+    filter:
+      - "**/*"
+      - "!data/**"
+      - "!tests/**"
+      - "!.env"
+
+win:
+  icon: build/icon.ico
+  signAndEditExecutable: true
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-win-${arch}.${ext}"
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.business
+  target:
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  artifactName: "${productName}-${version}-mac-${arch}.${ext}"
+
+linux:
+  icon: build/icon.png
+  category: Office
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: dir
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-${arch}.${ext}"

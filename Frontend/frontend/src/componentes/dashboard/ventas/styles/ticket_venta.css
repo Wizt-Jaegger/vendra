@@ -1,0 +1,221 @@
+/* =========================================
+   TICKET DE VENTA — Estilos para html2canvas
+   Todos los selectores usan el prefijo ticket_
+   ========================================= */
+
+.ticket_container {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  width: 300px;
+  background-color: #ffffff;
+  color: #000000;
+  padding: 20px;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  z-index: -1;
+}
+
+/* --- Cabecera (logo + datos del negocio) --- */
+.ticket_header {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.ticket_logo {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+.ticket_h3 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+}
+
+.ticket_p {
+  margin: 0;
+}
+
+/* --- Bloque de folio / fecha / cajero --- */
+.ticket_info_block {
+  margin-bottom: 15px;
+  border-bottom: 1px dashed #000;
+  padding-bottom: 10px;
+}
+
+.ticket_info_row {
+  margin: 2px 0;
+}
+
+/* --- Tabla de artículos --- */
+.ticket_table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+.ticket_thead_row {
+  border-bottom: 1px solid #000;
+  text-align: left;
+}
+
+.ticket_th {
+  padding: 4px 0;
+}
+
+.ticket_td {
+  padding: 4px 0;
+}
+
+.ticket_td_right {
+  padding: 4px 0;
+  text-align: right;
+}
+
+/* --- Bloque de totales (subtotal / IVA / total) --- */
+.ticket_totals_block {
+  border-top: 1px dashed #000;
+  padding-top: 10px;
+  margin-bottom: 20px;
+}
+
+.ticket_totals_row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.ticket_totals_row_final {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* --- Pie del ticket (código de barras + mensaje) --- */
+.ticket_footer {
+  text-align: center;
+}
+
+.ticket_barcode {
+  width: 180px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.ticket_footer_msg {
+  margin: 0;
+  font-weight: bold;
+}
+
+/* =========================================
+   POS — Encabezado del panel derecho
+   ========================================= */
+
+.pos-ticket-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.pos-ticket-header h3 {
+  margin: 0;
+}
+
+/* Fila inferior: nombre del cajero + desplegable */
+.pos-ticket-header-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* =========================================
+   Desplegable de tipo de pago
+   ========================================= */
+
+.pos-payment-dropdown {
+  position: relative;
+}
+
+/* Botón disparador */
+.pos-payment-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1.5px solid #d1d5db2f;
+  border-radius: 8px;
+  background: #f9fafb00;
+  color: #374151;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.pos-payment-trigger:hover,
+.pos-payment-trigger.open {
+  background: #f0fdf400;
+  border-color: #5AAF63;
+  color: #166534;
+}
+
+/* Flecha que rota al abrir */
+.pos-chevron {
+  transition: transform 0.18s ease;
+  opacity: 0.6;
+}
+
+.pos-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* Lista desplegable */
+.pos-payment-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 100;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  background: #ffffff42;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+  min-width: 150px;
+}
+
+/* Cada opción */
+.pos-payment-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #374151;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+
+.pos-payment-option:hover {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.pos-payment-option.selected {
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 700;
+}

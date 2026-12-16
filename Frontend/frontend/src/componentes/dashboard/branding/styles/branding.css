@@ -1,0 +1,427 @@
+.branding-container {
+  padding: 28px 32px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+.branding-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.branding-title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.branding-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.branding-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.branding-btn-primary,
+.branding-btn-secondary,
+.branding-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.branding-btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.branding-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.branding-btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.branding-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.branding-btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.branding-btn-primary:disabled,
+.branding-btn-secondary:disabled,
+.branding-btn-danger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.branding-status {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.branding-status.success {
+  background: var(--success-soft);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+.branding-status.error {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.branding-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.branding-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.branding-span-full {
+  grid-column: 1 / -1;
+}
+
+.branding-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.branding-card-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.branding-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.branding-form-grid.three-cols {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.branding-span-2 {
+  grid-column: span 2;
+}
+
+.branding-span-3 {
+  grid-column: span 3;
+}
+
+.branding-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.branding-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.branding-field input,
+.branding-field select {
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm) !important;
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  font-size: 14px;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.branding-field input:focus,
+.branding-field select:focus {
+  border-color: var(--accent) !important;
+  outline: none;
+}
+
+.branding-help {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.branding-assets-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.branding-asset-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.branding-asset-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.branding-asset-preview {
+  height: 112px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.branding-asset-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.branding-asset-preview.compact img {
+  width: 56px;
+  height: 56px;
+}
+
+.branding-asset-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.branding-asset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.branding-mode-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.branding-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.branding-mode-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.branding-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.branding-preset-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.branding-preset-item.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.branding-swatch-row {
+  display: flex;
+  gap: 5px;
+}
+
+.branding-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+}
+
+.branding-preset-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.branding-default-logo-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-ui, 22px);
+  object-fit: contain;
+}
+
+.branding-default-logo-thumb.compact {
+  width: 36px;
+  height: 36px;
+}
+
+.branding-quick-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.branding-color-chip {
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 50%;
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.branding-color-chip:hover {
+  transform: scale(1.08);
+  border-color: var(--border-strong);
+}
+
+.branding-color-chip.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.branding-color-chip-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: block;
+}
+
+.branding-color-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.branding-color-input input[type="color"] {
+  width: 48px;
+  height: 42px;
+  padding: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.branding-link-btn {
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.branding-link-btn:hover {
+  text-decoration: underline;
+}
+
+.branding-currency-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.branding-currency-preview strong {
+  font-size: 18px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 960px) {
+  .branding-grid,
+  .branding-form-grid.three-cols {
+    grid-template-columns: 1fr;
+  }
+  .branding-span-2,
+  .branding-span-3 {
+    grid-column: span 1;
+  }
+}

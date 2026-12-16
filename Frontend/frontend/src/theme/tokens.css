@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Vendra — Tokens semánticos de diseño (Dracula Oscuro por defecto + Claro)
+   Superficies sólidas, borde unificado de 22px y color de acento único Cian.
+   ========================================================================== */
+
+:root {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --bg-app: #1e1f29;
+  --bg-surface: #282a36;
+  --bg-elevated: #343746;
+  --bg-input: #21222c;
+  --bg-hover: #44475a;
+  --border-subtle: #44475a;
+  --border-strong: #6272a4;
+
+  --text-primary: #f8f8f2;
+  --text-secondary: #d6d9e6;
+  --text-muted: #9aa2c1;
+
+  --accent: #06b6d4;
+  --accent-hover: #22d3ee;
+  --accent-rgb: 6, 182, 212;
+  --accent-soft: rgba(6, 182, 212, 0.18);
+  --accent-border: rgba(6, 182, 212, 0.45);
+  --accent-contrast: #1e1f29;
+
+  --secondary: #06b6d4;
+  --secondary-rgb: 6, 182, 212;
+  --secondary-soft: rgba(6, 182, 212, 0.16);
+
+  --success: #50fa7b;
+  --success-soft: rgba(80, 250, 123, 0.15);
+  --warning: #ffb86c;
+  --warning-soft: rgba(255, 184, 108, 0.16);
+  --danger: #ff5555;
+  --danger-soft: rgba(255, 85, 85, 0.15);
+
+  --radius-ui: 22px;
+  --radius-sm: 22px;
+  --radius-md: 22px;
+  --radius-lg: 22px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.34);
+}
+
+[data-theme="light"] {
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.12);
+  --warning: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+
+  --shadow-sm: 0 2px 8px rgba(30, 31, 41, 0.08);
+  --shadow-md: 0 8px 24px rgba(30, 31, 41, 0.12);
+
+  /* Variantes de alto contraste para indicadores semánticos en modo claro */
+  --green: #15803d;
+  --green-rgb: 21, 128, 61;
+  --green-light: rgba(21, 128, 61, 0.12);
+  --amber: #b45309;
+  --amber-rgb: 180, 83, 9;
+  --amber-light: rgba(180, 83, 9, 0.12);
+  --red: #b91c1c;
+  --red-rgb: 185, 28, 28;
+  --red-light: rgba(185, 28, 28, 0.12);
+  --blue: #0e7490;
+  --blue-light: rgba(14, 116, 144, 0.12);
+
+  --rp-success: #15803d;
+  --rp-warning: #b45309;
+  --rp-danger: #b91c1c;
+}
+
+[data-theme="light"] .pedidos-root {
+  --p-green: #15803d;
+  --p-orange: #b45309;
+  --p-red: #b91c1c;
+  --p-blue: #0e7490;
+  --p-shadow: var(--shadow-sm);
+  --p-shadow-hover: var(--shadow-md);
+  --p-shadow-lg: var(--shadow-md);
+}
+
+[data-theme="light"] .prov-root {
+  --pv-green: #15803d;
+  --pv-orange: #b45309;
+  --pv-red: #b91c1c;
+  --pv-blue: #0e7490;
+  --pv-unregistered-text: #b45309;
+  --pv-shadow: var(--shadow-sm);
+  --pv-shadow-hover: var(--shadow-md);
+  --pv-shadow-lg: var(--shadow-md);
+}
+
+/* Mapeo de compatibilidad para módulos heredados en modo claro y oscuro */
+[data-theme="light"] .dashboard-content,
+[data-theme="dark"] .dashboard-content {
+  background: var(--bg-app);
+  color: var(--text-primary);
+}

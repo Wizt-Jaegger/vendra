@@ -1,0 +1,271 @@
+/* =========================================================
+   consultarVentas.css
+   Estética: Glassmorphism oscuro / Identidad púrpura
+   ========================================================= */
+
+/* --- DISEÑO PRINCIPAL --- */
+.dashboard-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  background: transparent;
+  padding-top: 80px; /* Espacio para la barra superior */
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+.userCrud-wrapper {
+  margin-left: 280px; /* Espacio para la barra lateral */
+  max-width: 1000px;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* --- MARCA Y UTILIDADES --- */
+.brand-color {
+  color: var(--accent) !important;
+}
+
+.title-brand {
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.text-right { text-align: right !important; }
+.fw-bold { font-weight: 600; }
+
+/* --- ENCABEZADO Y FILTROS --- */
+.consultar-header-card {
+  background: var(--bg-surface);
+
+
+  padding: 24px 30px;
+  border-radius: var(--radius-ui, 22px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent);
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 15px;
+}
+
+.date-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-group label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.date-input {
+  padding: 10px 16px;
+  border-radius: var(--radius-ui, 22px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  outline: none;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  color-scheme: dark; /* Asegura que el selector de fecha sea claro */
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.date-input:focus {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.clear-filters-btn {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 20px;
+  border-radius: var(--radius-ui, 22px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+  font-family: var(--font-sans);
+}
+
+.clear-filters-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* --- ESTADOS VACÍO Y DE CARGA --- */
+.estado-mensaje {
+  text-align: center;
+  padding: 50px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  background: var(--bg-surface);
+
+
+  border-radius: var(--radius-ui, 22px);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+/* --- LISTA DE VENTAS (GLASSMORPHISM) --- */
+.historial-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.historial-card {
+  background: var(--bg-surface);
+
+
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-ui, 22px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.historial-card:hover {
+  transform: translateY(-3px);
+  background: var(--bg-elevated);
+  box-shadow: 0 8px 32px var(--accent-soft), 0 2px 8px rgba(0, 0, 0, 0.3);
+  border-color: var(--accent-border);
+}
+
+.historial-card-header {
+  background: var(--bg-surface);
+  padding: 20px 25px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.folio-title {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.fecha-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.status-container {
+  text-align: right;
+}
+
+.total-text {
+  margin: 10px 0 0 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* --- INSIGNIAS --- */
+.badge-agotado, .badge-alerta, .badge-ok {
+  padding: 4px 12px;
+  border-radius: var(--radius-ui, 22px);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border: 0.5px solid;
+  display: inline-block;
+}
+
+.badge-agotado {
+  background: rgba(252, 165, 165, 0.15);
+  border-color: rgba(252, 165, 165, 0.3);
+  color: #fca5a5;
+}
+.badge-alerta {
+  background: rgba(252, 211, 77, 0.15);
+  border-color: rgba(252, 211, 77, 0.3);
+  color: #fcd34d;
+}
+.badge-ok {
+  background: rgba(114, 224, 154, 0.15);
+  border-color: rgba(114, 224, 154, 0.3);
+  color: #72e09a;
+}
+
+/* --- TABLA DE PRODUCTOS --- */
+.historial-productos {
+  padding: 20px 25px;
+}
+
+.productos-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.productos-table th {
+  text-align: left;
+  padding: 12px 10px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.productos-table td {
+  padding: 14px 10px;
+  border-bottom: 0.5px dashed rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.productos-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 768px) {
+  .userCrud-wrapper {
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  .consultar-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .date-filters {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .historial-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .status-container {
+    text-align: left;
+  }
+}

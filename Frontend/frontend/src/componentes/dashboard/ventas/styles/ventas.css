@@ -1,0 +1,502 @@
+/* =========================================================
+   ventas.css
+   Estética: Glassmorphism oscuro / Identidad púrpura
+   ========================================================= */
+
+/* --- DISEÑO PRINCIPAL DEL POS --- */
+.pos-dashboard-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding-top: 80px;
+  background: transparent;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+.pos-wrapper {
+  margin-left: 260px; /* Espacio para la barra lateral */
+  width: calc(100% - 260px);
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  height: calc(100vh - 100px);
+}
+
+/* --- PESTAÑAS --- */
+.pos-tabs-container {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pos-tab-btn {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: var(--radius-ui, 22px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-weight: 400;
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.pos-tab-btn:hover {
+  background: var(--bg-elevated);
+}
+
+.pos-tab-btn.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 500;
+  border-color: transparent;
+  box-shadow: 0 4px 15px var(--accent-border);
+}
+
+/* --- PANEL IZQUIERDO: INVENTARIO Y BÚSQUEDA --- */
+.pos-left-panel {
+  flex: 7;
+  display: flex;
+  flex-direction: column;
+  margin-left: 10px;
+  background: var(--bg-surface);
+
+
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-ui, 22px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  overflow: hidden;
+}
+
+.pos-search-bar {
+  margin-bottom: 20px;
+}
+
+.barcode-input {
+  letter-spacing: 1px;
+  font-size: 0.95rem !important;
+  width: 100%;
+  padding: 12px 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  color: var(--text-primary);
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.barcode-input::placeholder {
+  color: var(--text-muted);
+}
+
+.barcode-input:focus {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.pos-inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 15px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.pos-inventory-grid::-webkit-scrollbar { width: 6px; }
+.pos-inventory-grid::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 10px; }
+
+.pos-product-card {
+  border-radius: var(--radius-ui, 22px);
+  padding: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.pos-product-card:hover {
+  transform: translateY(-3px);
+  background: var(--bg-elevated);
+  border-color: var(--accent-border);
+  box-shadow: 0 8px 24px var(--accent-soft);
+}
+
+.pos-product-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  border-radius: var(--radius-ui, 22px);
+  background: var(--bg-surface);
+  padding: 4px;
+}
+
+.pos-product-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.pos-product-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 6px;
+  height: 30px;
+  overflow: hidden;
+}
+
+.pos-product-price {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* --- PANEL DERECHO: CARRITO / TICKET --- */
+.pos-right-panel {
+  flex: 3;
+  min-width: 350px;
+  background: var(--bg-surface);
+
+
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-ui, 22px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.pos-ticket-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pos-ticket-header h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pos-ticket-header-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pos-ticket-header-meta span {
+  color: var(--text-secondary);
+}
+
+.pos-ticket-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background: transparent;
+}
+
+.pos-ticket-body::-webkit-scrollbar { width: 6px; }
+.pos-ticket-body::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 10px; }
+
+.pos-empty-cart {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.pos-cart-item {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pos-item-details {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pos-item-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.pos-item-price {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.pos-item-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pos-quantity-controls {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-ui, 22px);
+  overflow: hidden;
+}
+
+.pos-quantity-controls button {
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.pos-quantity-controls button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pos-quantity-controls span {
+  padding: 0 10px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.pos-item-total {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.pos-btn-remove {
+  background: rgba(252, 165, 165, 0.1);
+  color: #fca5a5;
+  border: 0.5px solid rgba(252, 165, 165, 0.3);
+  border-radius: var(--radius-ui, 22px);
+  padding: 4px 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pos-btn-remove:hover {
+  background: rgba(252, 165, 165, 0.25);
+  color: var(--text-primary);
+}
+
+/* --- PIE DEL TICKET Y BOTONES --- */
+.pos-ticket-footer {
+  padding: 20px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  background: transparent;
+  border-radius: 0 0 24px 24px;
+}
+
+.pos-total-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+}
+
+.pos-total-row h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.pos-action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 12px;
+}
+
+.pos-btn {
+  padding: 14px;
+  border-radius: var(--radius-ui, 22px);
+  font-weight: 500;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pos-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background-color: transparent !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.pos-btn-cancel {
+  color: #fca5a5;
+  border: 0.5px solid rgba(252, 165, 165, 0.3);
+  background: rgba(252, 165, 165, 0.05);
+}
+
+.pos-btn-cancel:hover:not(:disabled) {
+  background: rgba(252, 165, 165, 0.2);
+  color: var(--text-primary);
+}
+
+.pos-btn-pause {
+  color: #fcd34d;
+  border: 0.5px solid rgba(252, 211, 77, 0.3);
+  background: rgba(252, 211, 77, 0.05);
+}
+
+.pos-btn-pause:hover:not(:disabled) {
+  background: rgba(252, 211, 77, 0.2);
+  color: var(--text-primary);
+}
+
+.pos-btn-pay {
+  color: #72e09a;
+  border: 0.5px solid rgba(114, 224, 154, 0.4);
+  background: rgba(114, 224, 154, 0.1);
+  grid-column: span 2;
+  font-size: 1.2rem;
+  padding: 16px;
+  letter-spacing: 0.5px;
+}
+
+.pos-btn-pay:hover:not(:disabled) {
+  background: rgba(114, 224, 154, 0.25);
+  color: #fff;
+  border-color: #72e09a;
+  box-shadow: 0 4px 15px rgba(114, 224, 154, 0.2);
+}
+
+.pos-btn-pay-green {
+  background: linear-gradient(135deg, #22c984 0%, #158f5c 100%);
+  color: #fff;
+  border: none;
+}
+
+/* --- DESPLEGABLE DE MÉTODO DE PAGO --- */
+.pos-payment-dropdown {
+  position: relative;
+}
+
+.pos-payment-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-ui, 22px);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  font-family: var(--font-sans);
+}
+
+.pos-payment-trigger:hover,
+.pos-payment-trigger.open {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+.pos-chevron {
+  transition: transform 0.2s ease;
+  opacity: 0.7;
+}
+
+.pos-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.pos-payment-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 100;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  background: var(--bg-surface);
+
+
+  border: 0.5px solid var(--accent);
+  border-radius: var(--radius-ui, 22px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  min-width: 160px;
+}
+
+.pos-payment-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-ui, 22px);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  font-family: var(--font-sans);
+}
+
+.pos-payment-option:hover {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.pos-payment-option.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* --- AJUSTES RESPONSIVOS --- */
+@media (max-width: 992px) {
+  .pos-wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+  .pos-left-panel, .pos-right-panel {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .pos-wrapper {
+    margin-left: 0;
+    width: 100%;
+  }
+  .pos-dashboard-container {
+    padding-left: 260px;
+    padding-right: 15px;
+  }
+}

@@ -1,0 +1,675 @@
+/* =========================================================
+   registroProducto.css
+   Aesthetic: Dark Glassmorphism / Purple Branding
+   Scoped with rp- prefix
+   ========================================================= */
+
+/* ─── DESIGN TOKENS ────────────────────────────────────────── */
+:root {
+  --rp-brand:         var(--accent);
+  --rp-brand-dark:    var(--accent-hover);
+  --rp-brand-dim:     var(--accent-soft);
+  --rp-brand-light:   var(--accent-soft);
+  
+  --rp-success:       #72e09a;
+  --rp-success-bg:    rgba(114, 224, 154, 0.15);
+  --rp-success-border:rgba(114, 224, 154, 0.3);
+  
+  --rp-warning:       #fcd34d;
+  --rp-warning-bg:    rgba(252, 211, 77, 0.15);
+  --rp-warning-border:rgba(252, 211, 77, 0.3);
+
+  --rp-danger:        #fca5a5;
+  --rp-danger-bg:     rgba(252, 165, 165, 0.15);
+  --rp-danger-border: rgba(252, 165, 165, 0.3);
+
+  --rp-surface: var(--bg-surface);
+  --rp-surface-heavy: var(--bg-elevated);
+  --rp-surface-hover: var(--bg-hover);
+
+  --rp-border-glass: var(--border-subtle);
+  --rp-border-subtle: var(--border-subtle);
+
+  --rp-blur: none;
+  --rp-text: var(--text-primary);
+  --rp-muted: var(--text-secondary);
+  --rp-muted-light: var(--text-muted);
+
+  --rp-radius:        22px;
+  --rp-radius-sm:     22px;
+  --rp-radius-xs:     22px;
+  --rp-shadow:        0 8px 32px rgba(0,0,0,0.3);
+  --rp-font:          'DM Sans', 'Jost', sans-serif;
+  --rp-mono:          'DM Mono', monospace;
+  --rp-trans:         0.2s ease;
+}
+
+/* ─── WRAPPER ───────────────────────────────────────────────── */
+.registro-producto-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 100px 20px 60px 280px;
+  min-height: 100vh;
+  font-family: var(--rp-font);
+}
+
+@media (max-width: 768px) {
+  .registro-producto-wrapper {
+    padding: 80px 16px 40px 16px;
+    margin-left: 0;
+  }
+}
+
+/* ─── CARD ──────────────────────────────────────────────────── */
+.rp-card {
+  background: var(--rp-surface);
+
+
+  border: 0.5px solid var(--rp-border-glass);
+  border-radius: var(--rp-radius);
+  box-shadow: var(--rp-shadow);
+  width: 100%;
+  max-width: 560px;
+  overflow: visible;
+  color: var(--rp-text);
+}
+
+.rp-card-header {
+  padding: 24px 24px 0;
+  border-bottom: 0.5px solid var(--rp-border-subtle);
+  padding-bottom: 18px;
+}
+
+.rp-card-body {
+  padding: 28px;
+}
+
+/* ─── STEP BAR ──────────────────────────────────────────────── */
+.rp-stepbar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rp-stepbar::-webkit-scrollbar { display: none; }
+
+.rp-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.rp-step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0.5px solid var(--rp-border-glass);
+  background: var(--bg-surface);
+  color: var(--rp-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--rp-mono);
+  transition: border-color var(--rp-trans), background var(--rp-trans), color var(--rp-trans);
+}
+
+.rp-step.active .rp-step-dot {
+  border-color: var(--rp-brand);
+  background: var(--rp-brand);
+  color: white;
+  box-shadow: 0 0 0 4px var(--rp-brand-dim);
+}
+
+.rp-step.done .rp-step-dot {
+  border-color: var(--rp-brand);
+  background: var(--rp-brand-dim);
+  color: var(--rp-brand);
+}
+
+.rp-step-label {
+  font-size: 10px;
+  color: var(--rp-muted-light);
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.rp-step.active .rp-step-label { color: var(--rp-brand); font-weight: 500; }
+.rp-step.done .rp-step-label   { color: var(--rp-muted); }
+
+.rp-step-line {
+  flex: 1;
+  height: 1.5px;
+  background: var(--rp-border-subtle);
+  margin: 0 4px;
+  margin-bottom: 14px;
+  border-radius: 2px;
+  min-width: 16px;
+  transition: background var(--rp-trans);
+}
+.rp-step-line.done { background: var(--rp-brand-dim); }
+
+/* ─── STEP BODY ─────────────────────────────────────────────── */
+.rp-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: rpFadeUp 0.22s ease both;
+}
+
+@keyframes rpFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── STEP HERO ─────────────────────────────────────────────── */
+.rp-step-hero {
+  text-align: center;
+  padding-bottom: 4px;
+}
+
+.rp-step-hero-icon { color: var(--rp-brand); margin-bottom: 10px; opacity: 0.9; }
+.rp-step-title { font-size: 1.25rem; font-weight: 500; color: var(--rp-text); margin: 0 0 6px; letter-spacing: -0.01em; }
+.rp-step-sub   { font-size: 0.85rem; color: var(--rp-muted); margin: 0; line-height: 1.5; }
+
+/* ─── LABELS ────────────────────────────────────────────────── */
+.rp-label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--rp-text);
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+
+.rp-required    { color: var(--rp-brand); font-size: 0.9em; }
+.rp-label-hint  { font-size: 0.72rem; font-weight: 400; color: var(--rp-muted); margin-left: auto; }
+
+/* ─── FIELD LAYOUT ──────────────────────────────────────────── */
+.rp-field-group      { display: flex; flex-direction: column; }
+.rp-field-group-full { grid-column: 1 / -1; }
+.rp-fields-grid      { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+@media (max-width: 480px) {
+  .rp-fields-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── BASE FIELD ────────────────────────────────────────────── */
+.rp-field {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 0.5px solid var(--rp-border-glass);
+  border-radius: var(--rp-radius-sm);
+  background: var(--rp-surface-heavy);
+
+
+  font-family: var(--rp-font);
+  font-size: 0.9rem;
+  color: var(--rp-text);
+  outline: none;
+  transition: border-color var(--rp-trans), box-shadow var(--rp-trans), background var(--rp-trans);
+  box-sizing: border-box;
+}
+
+.rp-field:focus {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.rp-field::placeholder { color: var(--rp-muted-light); }
+
+.rp-field-select {
+  cursor: pointer;
+  appearance: none;
+
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+.rp-field-select option { background: var(--bg-surface); color: var(--text-primary); }
+
+/* Field with prefix icon/text */
+.rp-field-wrap         { position: relative; display: flex; align-items: center; }
+.rp-field-prefix-icon  { position: absolute; left: 13px; color: var(--rp-muted); pointer-events: none; flex-shrink: 0; }
+.rp-field-prefix-text  { position: absolute; left: 13px; font-size: 0.85rem; font-weight: 500; color: var(--rp-muted); pointer-events: none; }
+.rp-field-padded       { padding-left: 36px; }
+
+/* Barcode input */
+.rp-field-barcode-wrap { margin: 0 auto; max-width: 360px; width: 100%; }
+.rp-field-barcode {
+  font-family: var(--rp-mono);
+  font-size: 1.25rem;
+  letter-spacing: 3px;
+  text-align: center;
+  height: 52px;
+  border-style: dashed;
+  padding-left: 40px;
+}
+.rp-field-barcode:focus { border-style: solid; }
+
+/* Textarea */
+.rp-textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 14px;
+  border: 0.5px solid var(--rp-border-glass);
+  border-radius: var(--rp-radius-sm);
+  background: var(--rp-surface-heavy);
+
+
+  font-family: var(--rp-font);
+  font-size: 0.9rem;
+  color: var(--rp-text);
+  outline: none;
+  resize: vertical;
+  line-height: 1.6;
+  transition: border-color var(--rp-trans), box-shadow var(--rp-trans), background var(--rp-trans);
+  box-sizing: border-box;
+}
+.rp-textarea:focus { 
+  border-color: var(--accent-border); 
+  background: var(--accent-soft); 
+}
+.rp-textarea::placeholder { color: var(--rp-muted-light); }
+
+/* ─── COMBO SELECT ──────────────────────────────────────────── */
+.rp-combo { position: relative; width: 100%; font-family: var(--rp-font); }
+
+.rp-combo-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+  border: 0.5px solid var(--rp-border-glass);
+  border-radius: var(--rp-radius-sm);
+  background: var(--rp-surface-heavy);
+
+
+  cursor: pointer;
+  transition: border-color var(--rp-trans), box-shadow var(--rp-trans), background var(--rp-trans);
+  user-select: none;
+}
+
+.rp-combo-trigger:hover,
+.rp-combo-trigger:focus {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.rp-combo-trigger.open {
+  border-color: var(--rp-brand);
+  background: var(--accent-soft);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.rp-combo-icon   { color: var(--rp-muted); flex-shrink: 0; }
+
+.rp-combo-value  { flex: 1; font-size: 0.88rem; color: var(--rp-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-combo-value.placeholder { color: var(--rp-muted-light); }
+
+.rp-combo-clear {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--rp-muted);
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 4px;
+  transition: color var(--rp-trans);
+  flex-shrink: 0;
+}
+.rp-combo-clear:hover { color: var(--rp-text); }
+
+.rp-combo-arrow {
+  color: var(--rp-muted);
+  flex-shrink: 0;
+  transition: transform var(--rp-trans);
+}
+.rp-combo-arrow.rotated { transform: rotate(180deg); }
+
+/* Dropdown panel */
+.rp-combo-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 300;
+  background: var(--bg-surface);
+
+
+  border: 0.5px solid var(--rp-brand);
+  border-top: none;
+  border-bottom-left-radius: var(--rp-radius-sm);
+  border-bottom-right-radius: var(--rp-radius-sm);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  overflow: hidden;
+  animation: rpDropDown 0.14s ease both;
+}
+
+.rp-combo-menu-lg { max-height: none; }
+
+@keyframes rpDropDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Search row inside the dropdown */
+.rp-combo-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.rp-combo-search-icon { color: var(--rp-muted-light); flex-shrink: 0; }
+
+.rp-combo-search {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--rp-font);
+  font-size: 0.85rem;
+  color: var(--rp-text);
+  min-width: 0;
+}
+.rp-combo-search::placeholder { color: var(--rp-muted-light); }
+
+.rp-combo-search-clear {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--rp-muted);
+  display: flex;
+  align-items: center;
+  padding: 1px;
+  flex-shrink: 0;
+  transition: color var(--rp-trans);
+}
+.rp-combo-search-clear:hover { color: var(--rp-text); }
+
+/* Options list */
+.rp-combo-list {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px 0 6px;
+}
+.rp-combo-list::-webkit-scrollbar { width: 4px; }
+.rp-combo-list::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 10px; }
+
+.rp-combo-group-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px 4px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--rp-muted-light);
+}
+
+.rp-combo-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--rp-font);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  text-align: left;
+  transition: background var(--rp-trans), color var(--rp-trans);
+}
+.rp-combo-opt:hover   { background: var(--rp-brand-dim); color: var(--text-primary); }
+
+/* Check icon */
+.rp-combo-opt-check   { color: var(--accent); opacity: 0; flex-shrink: 0; }
+.rp-combo-opt.selected .rp-combo-opt-check { opacity: 1; }
+.rp-combo-opt.selected { background: var(--rp-brand-dim); color: var(--accent); }
+
+.rp-combo-opt-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* "Registrado" badge */
+.rp-combo-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  background: var(--rp-brand-dim);
+  color: var(--accent);
+  border-radius: var(--radius-ui, 22px);
+  font-size: 0.66rem;
+  font-weight: 500;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+/* "Add new" option */
+.rp-combo-opt-new {
+  color: var(--accent);
+  font-weight: 500;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 2px;
+}
+.rp-combo-opt-new svg { flex-shrink: 0; }
+
+.rp-combo-empty {
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: var(--rp-muted-light);
+  font-style: italic;
+}
+
+/* ─── QUANTITY STEPPER ──────────────────────────────────────── */
+.rp-stepper {
+  display: flex;
+  align-items: center;
+  border: 0.5px solid var(--rp-border-glass);
+  border-radius: var(--rp-radius-sm);
+  overflow: hidden;
+  height: 42px;
+  background: var(--rp-surface-heavy);
+
+
+}
+
+.rp-stepper-btn {
+  width: 40px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--rp-text);
+  transition: background var(--rp-trans), color var(--rp-trans);
+  flex-shrink: 0;
+}
+.rp-stepper-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+.rp-stepper-btn:disabled { color: var(--rp-muted-light); cursor: not-allowed; }
+
+.rp-stepper-input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  border-left: 0.5px solid var(--rp-border-glass);
+  border-right: 0.5px solid var(--rp-border-glass);
+  text-align: center;
+  font-family: var(--rp-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--rp-text);
+  background: transparent;
+  outline: none;
+}
+
+/* ─── ALERTS ────────────────────────────────────────────────── */
+.rp-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--rp-radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.rp-alert svg { flex-shrink: 0; margin-top: 1px; }
+.rp-alert-success { background: var(--rp-success-bg); border: 0.5px solid var(--rp-success-border); color: var(--rp-success); }
+.rp-alert-warning { background: var(--rp-warning-bg); border: 0.5px solid var(--rp-warning-border); color: var(--rp-warning); }
+
+/* ─── PHOTO ─────────────────────────────────────────────────── */
+.rp-photo-spec {
+  background: var(--rp-surface);
+
+
+  border: 0.5px solid var(--rp-border-glass);
+  border-radius: var(--rp-radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rp-photo-spec-row { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--rp-muted); }
+.rp-photo-spec-row svg { color: var(--accent); flex-shrink: 0; }
+
+.rp-photo-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: var(--rp-radius-sm);
+  background: var(--rp-surface);
+
+
+  cursor: pointer;
+  transition: border-color var(--rp-trans), background var(--rp-trans), color var(--rp-trans);
+  color: var(--rp-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.rp-photo-drop:hover  { border-color: var(--rp-brand); background: var(--rp-brand-dim); color: var(--accent); }
+.rp-photo-drop-icon   { margin-bottom: 4px; }
+.rp-photo-drop-sub    { font-size: 0.75rem; color: var(--rp-muted-light); }
+
+.rp-photo-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--rp-surface);
+
+
+  border-radius: var(--rp-radius-sm);
+  border: 0.5px solid var(--rp-border-glass);
+}
+.rp-photo-preview img { 
+  max-width: 180px; 
+  max-height: 180px; 
+  object-fit: contain; 
+  border-radius: var(--radius-ui, 22px); 
+  border: 1px solid var(--border-subtle); 
+  background: var(--bg-surface); 
+  padding: 6px; 
+}
+
+.rp-photo-remove {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border: 0.5px solid var(--rp-danger-border);
+  background: var(--rp-danger-bg);
+  color: var(--rp-danger);
+  border-radius: var(--radius-ui, 22px);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--rp-trans), color var(--rp-trans);
+}
+.rp-photo-remove:hover { background: rgba(252, 165, 165, 0.25); color: var(--text-primary); }
+
+/* ─── BUTTONS ───────────────────────────────────────────────── */
+.rp-step-actions        { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 4px; }
+.rp-step-actions-single { justify-content: flex-end; }
+
+.rp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius-ui, 22px);
+  font-family: var(--rp-font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background var(--rp-trans), box-shadow var(--rp-trans), transform var(--rp-trans), opacity var(--rp-trans);
+  white-space: nowrap;
+}
+.rp-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+
+.rp-btn-primary { background: linear-gradient(135deg, var(--rp-brand), var(--rp-brand-dark)); color: white; }
+.rp-btn-primary:hover:not(:disabled) { 
+  opacity: 0.88; 
+  transform: translateY(-2px); 
+  box-shadow: 0 4px 15px var(--accent-border); 
+}
+
+.rp-btn-outline {
+  background: var(--rp-surface);
+
+
+  color: var(--rp-text);
+  border: 0.5px solid var(--rp-border-glass);
+}
+.rp-btn-outline:hover:not(:disabled) { 
+  border-color: var(--accent-border); 
+  background: var(--rp-brand-dim); 
+}
+
+.rp-btn-save { background: linear-gradient(135deg, #1D6F42 0%, #144f2f 100%); color: white; }
+.rp-btn-save:hover:not(:disabled) { 
+  opacity: 0.88; 
+  transform: translateY(-2px); 
+  box-shadow: 0 4px 15px rgba(29, 111, 66, 0.3); 
+}
+
+/* ─── MISC ──────────────────────────────────────────────────── */
+.rp-loading-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: var(--rp-muted);
+  padding: 8px 12px;
+  background: var(--rp-surface);
+
+
+  border: 0.5px solid var(--rp-border-glass);
+  border-radius: var(--rp-radius-xs);
+}
+
+.rp-spin { animation: rpSpin 0.7s linear infinite; }
+
+@keyframes rpSpin {
+  to { transform: rotate(360deg); }
+}

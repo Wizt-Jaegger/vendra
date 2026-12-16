@@ -1,0 +1,287 @@
+/* =========================================================
+   backup.css
+   Aesthetic: Dark Glassmorphism / Purple Branding
+   ========================================================= */
+
+/* GLOBAL CONTAINER & LAYOUT */
+.backup-main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 60px);
+  margin-left: 280px;
+  margin-top: 60px;
+  padding: 40px;
+  background: transparent;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+/* ================================================= */
+/* GLASSMORPHISM CARD */
+/* ================================================= */
+.glass-card-backup {
+  width: 100%;
+  max-width: 800px;
+  background: var(--bg-surface);
+
+
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-ui, 22px);
+  padding: 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card-backup:hover {
+  box-shadow: 0 8px 32px var(--accent-soft), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Header */
+.backup-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.header-icon-wrapper {
+  background: var(--accent) 100%);
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-ui, 22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px var(--accent-border);
+}
+
+.header-text h2 {
+  margin: 0 0 5px 0;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.header-text p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.status-message {
+  margin-bottom: 25px;
+  padding: 12px;
+  border-radius: var(--radius-ui, 22px);
+  background-color: var(--accent-soft);
+  border: 0.5px solid var(--accent-border);
+  color: var(--accent);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ================================================= */
+/* GRID & PANELS */
+/* ================================================= */
+.backup-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.action-panel {
+  background: var(--bg-surface);
+  border-radius: var(--radius-ui, 22px);
+  padding: 25px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.action-panel:hover {
+  background: var(--bg-elevated);
+  border-color: var(--accent-border);
+}
+
+.panel-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.panel-info p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.danger-text {
+  color: #fca5a5 !important;
+}
+
+.backup-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  border: none;
+  margin: 10px 0;
+}
+
+/* ================================================= */
+/* CUSTOM DRAG & DROP FILE INPUT */
+/* ================================================= */
+.file-drop-zone {
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-ui, 22px);
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--bg-surface);
+  transition: all 0.2s ease;
+  margin-bottom: 20px;
+}
+
+.file-drop-zone:hover, .file-drop-zone.dragging {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.file-drop-zone.has-file {
+  border-style: solid;
+  border-color: rgba(114, 224, 154, 0.4);
+  background: rgba(114, 224, 154, 0.1);
+}
+
+.file-empty-state {
+  color: var(--text-secondary);
+}
+
+.upload-icon {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.file-selected-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.success-icon {
+  color: #72e09a;
+  margin-bottom: 5px;
+}
+
+.file-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.file-size {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.change-file-text {
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ================================================= */
+/* BUTTONS (Glass style) */
+/* ================================================= */
+.btn-glass-primary, .btn-glass-danger {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-ui, 22px);
+  font-size: 1rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-glass-primary {
+  background: var(--accent) 100%);
+  color: #fff;
+  border: none;
+}
+
+.btn-glass-primary:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px var(--accent-border);
+}
+
+.btn-glass-danger {
+  background: rgba(252, 165, 165, 0.15);
+  border: 0.5px solid rgba(252, 165, 165, 0.3);
+  color: #fca5a5;
+}
+
+.btn-glass-danger:hover:not(:disabled) {
+  background: rgba(252, 165, 165, 0.25);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.btn-glass-primary:disabled, .btn-glass-danger:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Simple CSS Loader */
+.loader {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ================================================= */
+/* RESPONSIVE */
+/* ================================================= */
+@media (max-width: 768px) {
+  .backup-main-container {
+    margin-left: 0;
+    padding: 20px;
+  }
+  
+  .glass-card-backup {
+    padding: 25px;
+  }
+
+  .backup-header {
+    flex-direction: column;
+    text-align: center;
+  }
+}

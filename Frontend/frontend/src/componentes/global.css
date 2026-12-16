@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Estilos globales de compatibilidad delegados al sistema de tokens sólidos.
+   ========================================================================== */
+
+body {
+  background: var(--bg-app) !important;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+}
