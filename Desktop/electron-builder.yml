@@ -30,7 +30,7 @@ win:
     - target: nsis
       arch:
         - x64
-  artifactName: "${productName}-${version}-win-${arch}.${ext}"
+  artifactName: "Vendra-POS-${version}-win-${arch}.${ext}"
 
 nsis:
   oneClick: false
@@ -43,11 +43,11 @@ mac:
   icon: build/icon.png
   category: public.app-category.business
   target:
-    - target: zip
+    - target: dmg
       arch:
         - arm64
         - x64
-  artifactName: "${productName}-${version}-mac-${arch}.${ext}"
+  artifactName: "Vendra-POS-${version}-mac-${arch}.${ext}"
 
 linux:
   icon: build/icon.png
@@ -59,4 +59,4 @@ linux:
     - target: dir
       arch:
         - x64
-  artifactName: "${productName}-${version}-${arch}.${ext}"
+  artifactName: "Vendra-POS-${version}-${arch}.${ext}"

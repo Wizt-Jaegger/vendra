@@ -1,0 +1,242 @@
+name: Release Multi-Platform Installers
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Tests & Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          npm --prefix Backend/server ci
+          npm --prefix Frontend/frontend ci
+          npm --prefix Desktop ci
+
+      - name: Run automated tests and lint
+        run: |
+          npm --prefix Backend/server test
+          npm --prefix Desktop test
+          npm --prefix Frontend/frontend run lint
+
+  build-windows:
+    name: Build Windows (.exe)
+    needs: verify
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          npm --prefix Backend/server ci --omit=dev
+          npm --prefix Frontend/frontend ci
+          npm --prefix Desktop ci
+
+      - name: Build Windows NSIS installer
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npm --prefix Desktop run dist:win
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer-windows
+          path: Desktop/dist-packages/*.exe
+          if-no-files-found: error
+
+  build-macos:
+    name: Build macOS (.dmg arm64 & x64)
+    needs: verify
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          npm --prefix Backend/server ci --omit=dev
+          npm --prefix Frontend/frontend ci
+          npm --prefix Desktop ci
+
+      - name: Build macOS DMG installers
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npm --prefix Desktop run dist:mac
+
+      - name: Upload macOS installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer-macos
+          path: Desktop/dist-packages/*.dmg
+          if-no-files-found: error
+
+  build-linux:
+    name: Build Linux (.AppImage & .flatpak)
+    needs: verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          npm --prefix Backend/server ci --omit=dev
+          npm --prefix Frontend/frontend ci
+          npm --prefix Desktop ci
+
+      - name: Build Linux AppImage and unpacked directory
+        run: npm --prefix Desktop run dist:linux
+
+      - name: Install Flatpak and Freedesktop 25.08 runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak
+          sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install -y --noninteractive flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08
+
+      - name: Build Linux Flatpak bundle
+        run: npm --prefix Desktop run dist:flatpak
+
+      - name: Upload Linux installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer-linux
+          path: |
+            Desktop/dist-packages/*.AppImage
+            Desktop/dist-packages/*.flatpak
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release
+    needs:
+      - build-windows
+      - build-macos
+      - build-linux
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA-256 checksums
+        run: |
+          cd release-assets
+          sha256sum Vendra-POS-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Prepare bilingual release notes
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          VERSION="${RELEASE_TAG#v}"
+          cat > release-notes.md <<EOF
+          ## Español
+
+          **Vendra POS ${RELEASE_TAG}** — Suite de Punto de Venta (POS) y gestión de tienda de código abierto, multiplataforma y offline-first.
+
+          ### Instaladores Incluidos
+
+          - **Windows (x64):** \`Vendra-POS-${VERSION}-win-x64.exe\` (Instalador NSIS con accesos directos en Menú Inicio y Escritorio)
+          - **Linux (Flatpak — Recomendado):** \`Vendra-POS-${VERSION}-x86_64.flatpak\`
+            \`\`\`bash
+            flatpak install --user Vendra-POS-${VERSION}-x86_64.flatpak
+            flatpak run org.vendra.pos
+            \`\`\`
+          - **Linux (AppImage — Portable):** \`Vendra-POS-${VERSION}-x86_64.AppImage\`
+            \`\`\`bash
+            chmod +x Vendra-POS-${VERSION}-x86_64.AppImage
+            ./Vendra-POS-${VERSION}-x86_64.AppImage
+            \`\`\`
+          - **macOS (Apple Silicon M1–M4):** \`Vendra-POS-${VERSION}-mac-arm64.dmg\`
+          - **macOS (Intel x64):** \`Vendra-POS-${VERSION}-mac-x64.dmg\`
+          - **Verificación de integridad:** \`SHA256SUMS.txt\`
+
+          > **Nota sobre compilaciones sin firma de código:** Al ser un proyecto comunitario de código abierto, Windows SmartScreen o macOS Gatekeeper pueden mostrar una advertencia la primera vez. En Windows haz clic en *Más información -> Ejecutar de todas formas*. En macOS haz clic derecho sobre la app -> *Abrir*. Puedes comprobar la integridad de tu descarga con \`SHA256SUMS.txt\`.
+
+          ---
+
+          ## English
+
+          **Vendra POS ${RELEASE_TAG}** — Open-source, offline-first cross-platform Point of Sale (POS) and store management desktop suite.
+
+          ### Included Installers
+
+          - **Windows (x64):** \`Vendra-POS-${VERSION}-win-x64.exe\` (NSIS installer with Start Menu and Desktop shortcuts)
+          - **Linux (Flatpak — Recommended):** \`Vendra-POS-${VERSION}-x86_64.flatpak\`
+            \`\`\`bash
+            flatpak install --user Vendra-POS-${VERSION}-x86_64.flatpak
+            flatpak run org.vendra.pos
+            \`\`\`
+          - **Linux (AppImage — Portable):** \`Vendra-POS-${VERSION}-x86_64.AppImage\`
+            \`\`\`bash
+            chmod +x Vendra-POS-${VERSION}-x86_64.AppImage
+            ./Vendra-POS-${VERSION}-x86_64.AppImage
+            \`\`\`
+          - **macOS (Apple Silicon M1–M4):** \`Vendra-POS-${VERSION}-mac-arm64.dmg\`
+          - **macOS (Intel x64):** \`Vendra-POS-${VERSION}-mac-x64.dmg\`
+          - **Integrity checksums:** \`SHA256SUMS.txt\`
+
+          > **Note on unsigned open-source builds:** Windows SmartScreen or macOS Gatekeeper may show a warning on first launch. On Windows, click *More info -> Run anyway*. On macOS, right-click the app -> *Open*. Verify file integrity anytime against \`SHA256SUMS.txt\`.
+          EOF
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" release-assets/* --clobber
+            gh release edit "${RELEASE_TAG}" --title "Vendra POS ${RELEASE_TAG}" --notes-file release-notes.md
+          else
+            gh release create "${RELEASE_TAG}" release-assets/* \
+              --title "Vendra POS ${RELEASE_TAG}" \
+              --notes-file release-notes.md
+          fi

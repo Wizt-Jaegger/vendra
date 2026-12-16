@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-lint:
+    name: Test, Lint & Frontend Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Backend dependencies
+        run: npm --prefix Backend/server ci
+
+      - name: Install Frontend dependencies
+        run: npm --prefix Frontend/frontend ci
+
+      - name: Install Desktop dependencies
+        run: npm --prefix Desktop ci
+
+      - name: Run Backend tests
+        run: npm --prefix Backend/server test
+
+      - name: Run Desktop tests
+        run: npm --prefix Desktop test
+
+      - name: Lint Frontend
+        run: npm --prefix Frontend/frontend run lint
+
+      - name: Build Frontend bundle
+        run: npm --prefix Desktop run build:frontend
