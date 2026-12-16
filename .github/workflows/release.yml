@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   verify:
-    name: Verify Tests & Lint
+    name: Verify Tests, Lint & Build Frontend
     runs-on: ubuntu-latest
 
     steps:
@@ -40,6 +40,16 @@ jobs:
           npm --prefix Desktop test
           npm --prefix Frontend/frontend run lint
 
+      - name: Build static Frontend bundle once
+        run: npm --prefix Desktop run build:frontend
+
+      - name: Upload Frontend dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: Frontend/frontend/dist
+          if-no-files-found: error
+
   build-windows:
     name: Build Windows (.exe)
     needs: verify
@@ -54,16 +64,22 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies
+      - name: Download prebuilt Frontend dist
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: Frontend/frontend/dist
+
+      - name: Install Backend and Desktop dependencies
         run: |
           npm --prefix Backend/server ci --omit=dev
-          npm --prefix Frontend/frontend ci
           npm --prefix Desktop ci
 
       - name: Build Windows NSIS installer
+        working-directory: Desktop
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: npm --prefix Desktop run dist:win
+        run: npx electron-builder --win --config electron-builder.yml --publish never
 
       - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
@@ -86,16 +102,22 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies
+      - name: Download prebuilt Frontend dist
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: Frontend/frontend/dist
+
+      - name: Install Backend and Desktop dependencies
         run: |
           npm --prefix Backend/server ci --omit=dev
-          npm --prefix Frontend/frontend ci
           npm --prefix Desktop ci
 
       - name: Build macOS DMG installers
+        working-directory: Desktop
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: npm --prefix Desktop run dist:mac
+        run: npx electron-builder --mac --config electron-builder.yml --publish never
 
       - name: Upload macOS installer artifacts
         uses: actions/upload-artifact@v4
@@ -118,14 +140,20 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies
+      - name: Download prebuilt Frontend dist
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: Frontend/frontend/dist
+
+      - name: Install Backend and Desktop dependencies
         run: |
           npm --prefix Backend/server ci --omit=dev
-          npm --prefix Frontend/frontend ci
           npm --prefix Desktop ci
 
       - name: Build Linux AppImage and unpacked directory
-        run: npm --prefix Desktop run dist:linux
+        working-directory: Desktop
+        run: npx electron-builder --linux --config electron-builder.yml --publish never
 
       - name: Install Flatpak and Freedesktop 25.08 runtime
         run: |
@@ -163,6 +191,7 @@ jobs:
       - name: Download all installer artifacts
         uses: actions/download-artifact@v4
         with:
+          pattern: installer-*
           path: release-assets
           merge-multiple: true
 
